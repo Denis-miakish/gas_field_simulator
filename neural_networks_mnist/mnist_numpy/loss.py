@@ -10,6 +10,7 @@ def softmax_cross_entropy(logits, labels):
     градиент этого среднего по каждому элементу logits, форма (B, C).
     Вычисления должны оставаться устойчивыми для больших логитов.
     """
+    # После сдвига экспоненты не превышают единицы.
     shifted = logits - np.max(logits, axis=1, keepdims=True)
     exp_logits = np.exp(shifted)
     sums = np.sum(exp_logits, axis=1, keepdims=True)

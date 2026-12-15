@@ -31,6 +31,7 @@ class Dense:
 
     def backward(self, d_z):
         """По d_z (B, H) вычисляет self.d_weights, self.d_bias и возвращает d_x (B, D)."""
+        # Суммируем вклады всех строк батча.
         self.d_weights = self.x.T @ d_z
         self.d_bias = np.sum(d_z, axis=0)
         return d_z @ self.weights.T

@@ -12,7 +12,10 @@ class MLP:
 
     def forward(self, x):
         """Принимает батч (B, n_inputs) и возвращает логиты (B, n_classes)."""
-        return self.output.forward(self.activation.forward(self.hidden.forward(x)))
+        z = self.hidden.forward(x)
+        a = self.activation.forward(z)
+        logits = self.output.forward(a)
+        return logits
 
     def backward(self, d_logits):
         """Передаёт градиент через слои в обратном порядке и возвращает d_x."""

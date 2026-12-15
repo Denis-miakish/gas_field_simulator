@@ -20,5 +20,6 @@ def train_epoch(model, x, labels, batch_size, learning_rate, rng):
         loss, d_logits = softmax_cross_entropy(logits, labels[batch])
         model.backward(d_logits)
         model.step(learning_rate)
+        # Последний батч может быть короче, поэтому учитываем его размер.
         total_loss += float(loss) * len(batch)
     return total_loss / len(labels)
